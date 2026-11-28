@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PUSH RANK MTK</title>
+  <link rel="icon" href="https://lh3.googleusercontent.com/d/1Eamuj3clpT7mkR0jnp-gLqwW0-mIfY9s">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+  <!-- MODAL RANK UP -->
+  <div id="rankup-splash-modal" class="rankup-overlay hidden">
+    <div class="rankup-rays"></div>
+    <div class="rankup-header-tag">★ TIER PROMOTION ★</div>
+    <h1 class="rankup-main-title">RANK UP!</h1>
+    <div class="rankup-emblem-stage">
+      <div id="rankup-shockwave-ring" class="rankup-shockwave"></div>
+      <img id="rankup-modal-img" src="" class="rankup-emblem-img" alt="New Rank Badge">
+    </div>
+    <div id="rankup-modal-tiername" class="rankup-tier-name">MYTHIC</div>
+    <div id="rankup-modal-stars" class="rankup-stars-box"></div>
+    <button class="btn-rankup-close" onclick="tutupModalRankUp()">⚔️ LANJUT PUSH RANK</button>
+  </div>
+
+  <!-- MODAL SERBAGUNA (konfirmasi, pembahasan, info) -->
+  <div id="modal" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- APP BAR -->
+  <div class="app-bar">
+    <div class="app-title-container">
+      <img src="https://lh3.googleusercontent.com/d/1Eamuj3clpT7mkR0jnp-gLqwW0-mIfY9s" class="app-logo" alt="Logo">
+      <div class="app-title">PUSH RANK MTK</div>
+      <span class="btn-lock-secret" onclick="bukaModalGuru()" title="Akses Mode Guru">🔒</span>
+    </div>
+    <div class="app-bar-actions">
+      <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" onclick="toggleThemeMode()" title="Ganti Mode Terang / Gelap">☀️</button>
+      <button id="btn-top-exit" class="btn-exit-top hidden" onclick="konfirmasiKeluarAplikasi()">Keluar</button>
+    </div>
+  </div>
+
+  <div class="main-container" id="main-app-container">
+
+    <!-- LOADING AWAL -->
+    <div id="screen-loading" class="card" style="text-align:center; padding:40px 18px;">
+      <div class="login-hero-logo"><img src="https://lh3.googleusercontent.com/d/1Eamuj3clpT7mkR0jnp-gLqwW0-mIfY9s" alt="Logo"></div>
+      <div id="loading-text" style="color:var(--muted); font-weight:700;" class="loading-dots">Menghubungkan ke server</div>
+    </div>
+
+    <!-- FORM LOGIN SISWA -->
+    <div id="screen-login" class="card hidden">
+      <div class="login-hero-logo">
+        <img src="https://lh3.googleusercontent.com/d/1Eamuj3clpT7mkR0jnp-gLqwW0-mIfY9s" alt="Push Rank MTK Logo">
+        <div class="login-hero-title">PUSH RANK MTK</div>
+      </div>
+
+      <h3 style="margin-top:0; color: var(--gold-text); font-size: 18px; text-align:center; border-bottom: 1px dashed var(--border); padding-bottom: 10px;">Pendaftaran Peserta</h3>
+
+      <div class="warn-box">⚠️ Pastikan kamu login dengan <u>namamu sendiri</u>. Kamu hanya bisa masuk <b>satu kali</b>. Jika sudah pernah masuk, kamu tidak bisa masuk lagi.</div>
+
+      <label><b>1. Pilih Kelas</b></label>
+      <select id="select-kelas" class="select-field" onchange="onKelasChanged()">
+        <option value="">-- Pilih Kelas --</option>
+      </select>
+
+      <label><b>2. Pilih Nomor Absen</b></label>
+      <select id="select-absen" class="select-field">
+        <option value="">-- Pilih Nomor Absen --</option>
+      </select>
+
+      <label><b>3. Tulis Nama Lengkap</b></label>
+      <input type="text" id="input-nama" class="input-field" placeholder="Contoh: Ahmad Rizky Pratama" maxlength="60" autocomplete="off" oninput="document.getElementById('nama-error').classList.add('hidden')">
+      <div id="nama-error" class="err-text hidden">Tuliskan nama lengkapmu ya, bukan nama panggilan.</div>
+
+      <label><b>4. Pilih Kuis</b></label>
+      <select id="select-ujian" class="select-field" disabled>
+        <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+      </select>
+
+      <div id="login-error" class="err-text hidden" style="margin-top:0;"></div>
+
+      <div style="margin-top: 6px;">
+        <button class="btn btn-primary" id="btn-masuk" style="width:100%;" onclick="mulaiLogin()">MASUK DRILL SOAL</button>
+      </div>
+
+      <div style="text-align:center;">
+        <a id="link-wa-login" class="link-wa" href="#" target="_blank" rel="noopener">💬 Tanya Pak Guru lewat WhatsApp</a>
+      </div>
+
+      <div class="dev-watermark" style="margin-top:18px; margin-bottom:0;">Developed by Pak Puguh</div>
+    </div>
+
+    <!-- AREA SOAL -->
+    <div id="screen-exam" class="hidden">
+
+      <div id="submitted-notice-banner" class="submitted-banner hidden">
+        <div style="font-size: 12px; font-weight: 900; color: var(--gold-text); text-transform: uppercase; letter-spacing: 0.5px;">Mode Tinjauan Pembahasan Soal</div>
+        <div id="submitted-stats-summary" style="margin-top: 6px; font-size: 13px;"></div>
+        <button type="button" class="btn btn-gold" style="margin-top: 10px; padding: 9px 16px; font-size: 12px; width: 100%;" onclick="kembaliKeKartuHasil()">🏅 Kembali ke Kartu Hasil</button>
+      </div>
+
+      <!-- 1. LEADERBOARD LIVE -->
+      <div class="live-leaderboard-card" id="lb-card-exam">
+        <div class="lb-mini-bar" onclick="toggleLeaderboardView()">
+          <div id="lb-mini-info" class="lb-mini-rank1-info">
+            <span style="color:var(--gold-text); font-weight:800;">🏆 Leaderboard</span>
+          </div>
+          <span id="lb-my-rank-exam" class="my-rank-pill hidden"></span>
+          <button type="button" id="btn-toggle-lb" class="btn-toggle-lb">▲ Kecilkan</button>
+        </div>
+        <div id="lb-expanded-area" class="lb-expanded-section">
+          <div id="lb-filters-exam"></div>
+          <div id="lb-list-exam"><div style="text-align:center; color:var(--muted); font-size:12px; padding:6px;">Memuat leaderboard...</div></div>
+        </div>
+      </div>
+
+      <!-- 2. KARTU TIER PRIBADI -->
+      <div id="player-rank-card" class="player-rank-card">
+        <div class="player-rank-main">
+          <div id="player-badge-container" class="player-badge-box"><div class="unranked-shield">🛡️</div></div>
+          <div class="player-rank-info">
+            <div id="player-identity-label" class="player-sub-label">TIER SAAT INI</div>
+            <div id="player-tier-name" class="player-tier-title" style="color: #94a3b8;">UNRANKED</div>
+            <div class="stars-row">
+              <div id="player-stars-container" style="display:flex; gap:4px;"></div>
+              <span id="player-next-tier" class="next-tier-pill">Next: WARRIOR</span>
+            </div>
+          </div>
+        </div>
+        <div class="player-progress-footer">
+          <div class="player-progress-labels">
+            <span>Progres Jawaban Terkunci</span>
+            <span id="disp-percent" style="color:var(--gold-text);">0%</span>
+          </div>
+          <div class="progress-bar-bg"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- 3. NAVIGASI NOMOR -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <b id="disp-progress" style="color: var(--gold-text);">Soal 1 dari 0</b>
+          <button class="btn btn-secondary" style="flex:none; padding: 6px 12px; font-size: 12px;" onclick="toggleGrid()">Lihat Semua No</button>
+        </div>
+        <div id="grid-container" class="number-grid hidden"></div>
+      </div>
+
+      <!-- 4. KARTU SOAL -->
+      <div class="card" id="question-main-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="color: var(--gold-text); font-weight: 800; font-size: 13px;" id="disp-no">SOAL 1</div>
+          <div id="disp-lock-badge" style="font-size:11px; font-weight:800;"></div>
+        </div>
+        <div id="disp-soal">Memuat soal...</div>
+        <div id="disp-options"></div>
+        <div id="lock-action-area" class="lock-action-container"></div>
+        <div id="sync-status" class="sync-status"></div>
+      </div>
+    </div>
+
+    <!-- PEMERIKSAAN AKHIR -->
+    <div id="screen-review" class="card hidden" style="text-align: center; padding: 25px 18px;">
+      <h3 style="color: var(--gold-text); margin-top: 0;">Pemeriksaan Akhir Jawaban</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+        Soal yang belum dikunci dihitung <b style="color:var(--danger);">salah</b>. Klik nomor untuk kembali ke soal tersebut.
+      </p>
+      <div id="unlocked-warning-box" class="hidden" style="background:rgba(245,158,11,0.15); border:1px solid var(--warning); color:var(--gold-text); padding:10px; border-radius:10px; font-size:12px; margin-bottom:16px; font-weight:700;"></div>
+      <div id="review-grid-container" class="number-grid" style="margin-bottom: 25px;"></div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" id="btn-review-back" onclick="kembaliKeUjian()">Kembali Periksa</button>
+        <button class="btn btn-success" id="btn-submit-final" onclick="konfirmasiKirimFinal()">Kirim Jawaban Final</button>
+      </div>
+    </div>
+
+    <!-- KARTU HASIL -->
+    <div id="screen-result" class="hidden">
+      <!-- 1. KARTU PRESTASI UTAMA (KOMPAK, PADAT & SIAP SCREENSHOT) -->
+      <div id="victory-snapshot-card" class="victory-snapshot-card">
+        
+        <!-- Baris Topik & Tanggal -->
+        <div class="victory-header-bar">
+          <div id="victory-quiz-title" class="victory-game-tag">⚔️ PUSH RANK MTK</div>
+          <div id="victory-date-tag" class="victory-date-tag">Hasil Akhir</div>
+        </div>
+
+        <!-- Identitas & Gelar Kehormatan -->
+        <div class="victory-identity-box">
+          <h2 id="victory-student-name" class="victory-student-name">NAMA SISWA</h2>
+          <div id="victory-student-sub" class="victory-student-sub">Kelas • Absen</div>
+          <div id="victory-achievement-title" class="victory-title-pill">👑 GRAND MATH SOVEREIGN</div>
+        </div>
+
+        <!-- Panggung Utama: Sayap Kiri (Rank) - Emblem Kotak Utuh - Sayap Kanan (Skor) -->
+        <div class="victory-battle-stage">
+          <div class="victory-wing victory-wing-left">
+            <div class="wing-icon-tag">🏆 PERINGKAT</div>
+            <div id="final-my-rank" class="wing-main-val" style="color: var(--gold-text);">#1</div>
+            <div id="final-rank-sub" class="wing-sub-note">Klasemen Kelas</div>
+          </div>
+
+          <div class="victory-emblem-pedestal">
+            <div id="victory-pulse-backlight" class="victory-pulse-backlight"></div>
+            <div id="victory-pedestal-box" class="victory-pedestal-box">
+              <div id="victory-badge-holder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+            </div>
+          </div>
+
+          <div class="victory-wing victory-wing-right">
+            <div class="wing-icon-tag">⚡ TOTAL SKOR</div>
+            <div id="final-my-nilai" class="wing-main-val" style="color: var(--score-text);">100 Pts</div>
+            <div id="final-score-sub" class="wing-sub-note">Poin Maksimal</div>
+          </div>
+        </div>
+
+        <!-- Pita Nama Tier & Bintang Fisik -->
+        <div class="victory-tier-block">
+          <div id="victory-tier-name" class="victory-tier-ribbon">MYTHICAL IMMORTAL</div>
+          <div id="victory-stars-row" class="victory-stars-row"></div>
+        </div>
+
+        <!-- Combat Accuracy Bar (Hit Benar vs Miss Salah) -->
+        <div class="combat-accuracy-card">
+          <div class="combat-labels-row">
+            <span id="final-hit-text" class="combat-hit-pill">✔ 0 BENAR</span>
+            <span id="final-accuracy-badge" class="combat-rate-center">100% WIN RATE</span>
+            <span id="final-miss-text" class="combat-miss-pill">0 SALAH ✖</span>
+          </div>
+          <div class="combat-dual-track">
+            <div id="combat-bar-hit" class="combat-fill-hit" style="width: 100%;"></div>
+            <div id="combat-bar-miss" class="combat-fill-miss" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Mini Podium Top 3 di Dalam Kartu (Nama + Rank Utuh Tanpa Skor) -->
+        <div class="in-card-podium-box">
+          <div class="in-card-podium-header">
+            <span id="in-card-podium-title">🏆 TOP 3 KLASEMEN KELAS</span>
+            <span style="font-size:9.5px; color:var(--muted);">HALL OF FAME</span>
+          </div>
+          <div id="in-card-top3-list"></div>
+        </div>
+
+        <!-- Watermark Resmi di Dalam Bingkai Kartu Paling Bawah -->
+        <div class="in-card-watermark">
+          <span>⚡ PUSH RANK MTK</span>
+          <span>•</span>
+          <span>Developed by Pak Puguh</span>
+        </div>
+
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
+        <button type="button" class="btn btn-primary" style="width:100%; padding:14px; font-size:14px;" onclick="bukaModeTinjauSoal()">🔍 Tinjau Pembahasan Soal</button>
+        <button type="button" class="btn btn-secondary" style="width:100%; font-size:13px;" onclick="selesaiDanKeluar()">🚪 Selesai & Kembali ke Utama</button>
+      </div>
+
+      <div class="card" style="padding: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <b style="color: var(--gold-text); font-size: 13px; text-transform:uppercase; letter-spacing:0.5px;">🏆 Leaderboard</b>
+          <span id="lb-my-rank-result" class="my-rank-pill hidden"></span>
+        </div>
+        <div id="lb-filters-result"></div>
+        <div id="lb-list-result"></div>
+      </div>
+    </div>
+
+    <!-- MODE GURU -->
+    <div id="screen-teacher" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <b style="color:var(--gold-text); font-size:16px;">🧑‍🏫 Dashboard Guru</b>
+          <button class="btn btn-secondary" style="flex:none; padding:7px 12px; font-size:12px;" onclick="tutupModeGuru()">Keluar</button>
+        </div>
+        <div class="t-toolbar">
+          <select id="t-quiz" class="select-field" onchange="muatDataGuru()"></select>
+          <button class="btn btn-primary" id="btn-t-refresh" style="flex:none; padding:10px 14px;" onclick="muatDataGuru()">🔄 Muat Ulang</button>
+        </div>
+        <div class="t-tabs">
+          <button class="t-tab on" data-tab="siswa" onclick="gantiTabGuru('siswa')">👥 Siswa</button>
+          <button class="t-tab" data-tab="log" onclick="gantiTabGuru('log')">🕵️ Log Login</button>
+          <button class="t-tab" data-tab="proj" onclick="masukModeProyektor()">📺 Proyektor</button>
+        </div>
+
+        <div id="t-pane-siswa">
+          <div class="t-toolbar">
+            <input id="t-search" class="input-field" placeholder="🔎 Cari nama siswa..." oninput="renderGuruSiswa()">
+          </div>
+          <div class="t-toolbar">
+            <select id="t-kelas" class="select-field" onchange="renderGuruSiswa()"></select>
+            <select id="t-status" class="select-field" onchange="renderGuruSiswa()">
+              <option value="">Semua Status</option>
+              <option value="MENGERJAKAN">Sedang Mengerjakan</option>
+              <option value="SELESAI">Selesai</option>
+              <option value="DITOLAK">Ada Upaya Login Ditolak</option>
+            </select>
+            <select id="t-sort" class="select-field" onchange="renderGuruSiswa()">
+              <option value="kelas">Urut: Kelas & Absen</option>
+              <option value="rank">Urut: Rank</option>
+              <option value="nama">Urut: Nama</option>
+            </select>
+          </div>
+          <div id="t-summary" class="t-summary"></div>
+          <div id="t-list"></div>
+        </div>
+
+        <div id="t-pane-log" class="hidden">
+          <div class="t-toolbar">
+            <input id="t-log-search" class="input-field" placeholder="🔎 Cari nama..." oninput="renderGuruLog()">
+            <select id="t-log-filter" class="select-field" onchange="renderGuruLog()">
+              <option value="DITOLAK">Hanya yang Ditolak</option>
+              <option value="">Semua Aktivitas</option>
+            </select>
+          </div>
+          <div class="t-summary">Baris <span class="diff-name">merah</span> = nama yang diketik berbeda dengan nama pemilik absen (kemungkinan memakai absen teman).</div>
+          <div id="t-log-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE PROYEKTOR -->
+  <div id="screen-projector" class="proj-container hidden">
+    <div class="card">
+      <div class="proj-hero-header">
+        <img src="https://lh3.googleusercontent.com/d/1Eamuj3clpT7mkR0jnp-gLqwW0-mIfY9s" class="proj-hero-logo" alt="Logo Push Rank MTK">
+        <div class="proj-hero-title">LIVE RANK</div>
+        <div id="proj-stat-summary" style="font-size: 13px; color: var(--muted); margin-top: 4px;">Total Peserta: 0 Siswa</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; background:var(--surface); padding:12px; border-radius:12px; border:1px solid var(--border); align-items:center;">
+        <select id="proj-sel-kelas" class="select-field" style="margin:0; flex:1; min-width:130px;" onchange="renderProyektor(false)"></select>
+        <select id="proj-sel-limit" class="select-field" style="margin:0; width:110px;" onchange="renderProyektor(false)">
+          <option value="5">Top 5</option>
+          <option value="10" selected>Top 10</option>
+          <option value="20">Top 20</option>
+          <option value="0">Semua</option>
+        </select>
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--text); cursor:pointer; background:var(--card); padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+          <input type="checkbox" id="proj-hide-score" checked onchange="renderProyektor(false)"> Sembunyikan Skor
+        </label>
+        <button class="btn btn-primary" id="btn-proj-update" style="flex:none; padding:10px 16px;" onclick="updateDataProyektor(false)">Update Data</button>
+        <button class="btn btn-secondary" style="flex:none; padding:10px 14px;" onclick="tutupModeProyektor()">Kembali ke Dashboard</button>
+      </div>
+      <div id="proj-board-container"><div style="text-align:center; color:var(--muted); padding:30px;">Memuat papan peringkat...</div></div>
+      <div class="dev-watermark" style="margin-top:20px;">Developed by Pak Puguh</div>
+    </div>
+  </div>
+
+  <div id="bottom-bar" class="bottom-bar hidden">
+    <button class="btn btn-secondary" id="btn-prev" onclick="prevSoal()">Prev</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextSoal()">Next</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
