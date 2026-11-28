@@ -195,7 +195,8 @@ function getRawQuestions_(quizId) {
   const hit = cache.get(ck);
   if (hit) return JSON.parse(hit);
 
-  const values = sheet_(SH.SOAL).getDataRange().getValues();
+  // getDisplayValues: teks persis seperti tampil di sheet (12% tetap "12%", 0,7 tetap "0,7")
+  const values = sheet_(SH.SOAL).getDataRange().getDisplayValues();
   const target = clean_(quizId);
   const list = [];
   for (let i = 1; i < values.length; i++) {
