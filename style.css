@@ -1061,3 +1061,7 @@ body {
 }
 .loading-dots::after { content: '…'; animation: dots 1.2s infinite; }
 @keyframes dots { 0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; } }
+
+/* Kredit pengembang */
+.card-credit { margin-top: 10px; text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: var(--muted); opacity: 0.85; }
+.app-footer-credit { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 8px 0 4px; opacity: 0.8; }
