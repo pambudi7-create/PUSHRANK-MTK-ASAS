@@ -994,6 +994,19 @@ function renderGuruLog() {
   }).join('');
 }
 
+
+/* Reset memori lokal browser ini (khusus guru, untuk HP/laptop uji coba) */
+function resetPerangkatIni() {
+  confirmModal('🧹 Reset Perangkat Ini',
+    'Semua login siswa yang tersimpan di <b>browser ini</b> akan dihapus, dan browser ini dianggap <b>perangkat baru</b>.<br><br>' +
+    'Data di server <b>tidak</b> terhapus. Kalau absen yang tadi dipakai uji coba masih ada, hapus juga lewat tombol <b>Hapus Jawaban</b>.',
+    'Ya, Reset', function () {
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('PRM_') === 0) localStorage.removeItem(k); });
+      sessionStorage.removeItem('PRM_TEACHER');
+      location.reload();
+    });
+}
+
 /* ---------- PROYEKTOR ---------- */
 var projectorInterval = null, lastProjKey = '';
 
