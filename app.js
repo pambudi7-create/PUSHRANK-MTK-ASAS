@@ -1008,6 +1008,12 @@ function resetPerangkatIni() {
 }
 
 /* ---------- PROYEKTOR ---------- */
+function gantiPaketProyektor(quizId) {
+  document.getElementById('t-quiz').value = quizId;
+  lastProjKey = '';
+  document.getElementById('proj-board-container').innerHTML = '<div style="text-align:center; color:var(--muted); padding:30px;">Memuat papan peringkat...</div>';
+  muatDataGuru();
+}
 var projectorInterval = null, lastProjKey = '';
 
 function masukModeProyektor() {
@@ -1042,6 +1048,10 @@ function renderProyektor(keepContext) {
   var src = kelas ? tData.board.filter(function (x) { return x.k === kelas; }) : tData.board;
   var list = src.map(function (x, i) { return Object.assign({}, x, { rank: i + 1 }); });
   if (limit > 0) list = list.slice(0, limit);
+  var selQ = document.getElementById('proj-sel-ujian');
+  selQ.innerHTML = tData.quizzes.map(function (q) {
+    return '<option value="' + esc(q.id) + '"' + (q.id === tData.quizId ? ' selected' : '') + '>' + esc(q.title) + (q.active ? '' : ' (nonaktif)') + '</option>';
+  }).join('');
   var quizTitle = (tData.quizzes.find(function (q) { return q.id === tData.quizId; }) || {}).title || '';
   document.getElementById('proj-stat-summary').innerText = quizTitle + ' • Total Peserta: ' + src.length + ' Siswa • Auto Sync 10 detik';
 

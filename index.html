@@ -337,6 +337,7 @@
         <div id="proj-stat-summary" style="font-size: 13px; color: var(--muted); margin-top: 4px;">Total Peserta: 0 Siswa</div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; background:var(--surface); padding:12px; border-radius:12px; border:1px solid var(--border); align-items:center;">
+        <select id="proj-sel-ujian" class="select-field" style="margin:0; flex:1; min-width:180px;" onchange="gantiPaketProyektor(this.value)"></select>
         <select id="proj-sel-kelas" class="select-field" style="margin:0; flex:1; min-width:130px;" onchange="renderProyektor(false)"></select>
         <select id="proj-sel-limit" class="select-field" style="margin:0; width:110px;" onchange="renderProyektor(false)">
           <option value="5">Top 5</option>
