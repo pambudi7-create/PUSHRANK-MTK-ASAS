@@ -1074,13 +1074,16 @@ function renderProyektor(keepContext) {
         else if (d < 0) { move = 'proj-row-demoted'; delta = '<span class="rank-delta-badge rank-delta-down">▼ ' + d + '</span>'; }
       } else { move = 'proj-row-new-entry'; delta = '<span class="rank-delta-badge rank-delta-new">★ BARU</span>'; }
     }
+    var tier = getTierInfoClient(tData.totalSoal ? Math.round(it.b / tData.totalSoal * 100) : 0);
+    var tierLogo = tier.logo ? '<img src="' + tier.logo + '" style="width:20px; height:20px; object-fit:contain; border-radius:4px; vertical-align:middle; margin-right:5px; display:inline-block;">' : '';
+    var tierBadge = ' <span class="tier-badge" style="background-color:' + tier.color + '; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; color:white; display:inline-flex; align-items:center; line-height:1; vertical-align:middle;">' + tierLogo + tier.name + '</span>';
     var right = hideScore ? '' :
       '<div style="text-align:right;"><div style="font-size:20px; font-weight:900; color:var(--success);">' + it.b +
       ' <span style="font-size:13px; font-weight:700;">Benar</span></div><div style="font-size:11px; font-weight:700; color:var(--score-text);">' +
       it.j + '/' + tData.totalSoal + ' dijawab</div></div>';
     return '<div class="proj-row ' + top + ' ' + move + '" data-key="' + key + '" data-rank="' + it.rank + '">' +
       '<div style="display:flex; align-items:center; min-width:0;"><div style="font-weight:900; font-size:18px; width:42px; color:var(--gold-text); flex-shrink:0;">' + it.rank + '.</div>' +
-      '<div style="min-width:0;"><div style="font-weight:800; font-size:16px; word-break:break-word;">' + esc(it.n) + delta + '</div>' +
+      '<div style="min-width:0;"><div style="font-weight:800; font-size:16px; word-break:break-word;">' + esc(it.n) + tierBadge + delta + '</div>' +
       '<div style="font-size:11px; color:var(--muted);">Kelas ' + esc(it.k) + ' • ' + (it.s ? 'Selesai' : 'Sedang Mengerjakan') + '</div></div></div>' +
       right + '</div>';
   }).join('');
